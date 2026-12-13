@@ -51,6 +51,14 @@ small tweaks for intellij idea java editing
      * `idea.log` shows "restored n folding state(s) the platform forgot" when it worked,
        or "checked n folding state(s), the platform restored them" when nothing was needed
      * kept in memory for the session only, restarts are left to the ide
+ * "Find in Files..." popup
+   * the size you resized it to is kept (the ide forgets it now and then and opens it at the default size)
+     * the ide keeps the size per project in the workspace, drops it when not updated for 100 days, and falls back
+       to `window.state.xml` (keyed by the screen configuration, not always carried over to a new ide version)
+     * recorded when you resized the popup (not when the ide fitted it to a smaller screen), handed to the ide
+       right before "Find in Files" or "Replace in Files" opens the popup, for all projects
+   * stored in `vaviTweaksFindPopupSize.xml` in the ide config
+   * `idea.log` shows "find popup size ... is restored to ..." when it worked
  * service loader file (`META-INF/services/foo.bar.Baz`)
    * in the completion popup (basic completion), `shift enter` inserts all implementations of the service at once
      instead of the selected one (the popup shows "Press ⇧⏎ to insert all" at the bottom)
